@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our Story - RegalWalk</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <img src="original-removebg-preview.png" alt="RegalWalk Logo" height="50px" />
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="about.html">Our Story</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact Us</a>
+          </li>
+          <!-- Search Bar -->
+          <li class="nav-item ms-lg-4 me-lg-2">
+            <div class="search-wrapper">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" class="form-control search-input" placeholder="Search collection..." />
+            </div>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="nav-link position-relative" href="cart.html">
+              <i class="fas fa-shopping-bag fs-5"></i>
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge">0</span>
+            </a>
+          </li>
+          <li class="nav-item ms-lg-3 login-btn-wrapper">
+            <button type="button" class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#loginModal">
+              Login
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <ul class="nav nav-pills" id="authTabs">
+            <li class="nav-item">
+              <button class="nav-link active fw-bold px-4" data-bs-toggle="tab" data-bs-target="#signInTab">
+                Sign In
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link fw-bold px-4" data-bs-toggle="tab" data-bs-target="#registerTab">
+                Register
+              </button>
+            </li>
+          </ul>
+          <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 pt-3">
+          <div class="tab-content">
+            <!-- Sign In -->
+            <div class="tab-pane fade show active" id="signInTab">
+              <p class="text-muted small mb-4">
+                Access your premium footwear collection.
+              </p>
+              <div id="loginError" class="alert alert-danger py-2 small auth-error d-none"></div>
+              <form id="loginForm">
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Email</label>
+                  <input type="email" id="loginEmail" class="form-control rounded-pill border-light bg-light"
+                    placeholder="hello@example.com" required />
+                </div>
+                <div class="mb-4">
+                  <label class="form-label small fw-bold">Password</label>
+                  <input type="password" id="loginPassword" class="form-control rounded-pill border-light bg-light"
+                    placeholder="••••••••" required />
+                </div>
+                <button type="submit" class="btn btn-primary-custom w-100">
+                  Continue
+                </button>
+              </form>
+            </div>
+            <!-- Register -->
+            <div class="tab-pane fade" id="registerTab">
+              <p class="text-muted small mb-4">
+                Create your RegalWalk account.
+              </p>
+              <div id="registerError" class="alert alert-danger py-2 small auth-error d-none"></div>
+              <form id="registerForm">
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Full Name</label>
+                  <input type="text" id="regName" class="form-control rounded-pill border-light bg-light"
+                    placeholder="Jane Doe" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Email</label>
+                  <input type="email" id="regEmail" class="form-control rounded-pill border-light bg-light"
+                    placeholder="hello@example.com" required />
+                </div>
+                <div class="mb-4">
+                  <label class="form-label small fw-bold">Password</label>
+                  <input type="password" id="regPassword" class="form-control rounded-pill border-light bg-light"
+                    placeholder="••••••••" required />
+                </div>
+                <button type="submit" class="btn btn-primary-custom w-100">
+                  Create Account
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="py-5 mt-5">
+    <div class="container py-5 text-center">
+      <h6 class="text-accent fw-bold text-uppercase mb-3" style="color: var(--accent-color)">
+        Est. 2010
+      </h6>
+      <h1 class="display-3 fw-bold mb-4">The RegalWalk Heritage</h1>
+      <p class="lead text-muted mx-auto" style="max-width: 700px">
+        Crafting more than just footwear – we are building the foundation for
+        your most significant journeys.
+      </p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <div class="position-relative">
+            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80"
+              class="img-fluid rounded-4 shadow-lg" alt="Craftsmanship" />
+            <div class="bg-gold p-4 rounded-4 shadow-lg position-absolute bottom-0 start-0 m-4 d-none d-md-block" style="
+                  background: var(--accent-color);
+                  color: white;
+                  max-width: 250px;
+                ">
+              <h5 class="fw-bold mb-0">15+ Years</h5>
+              <p class="small mb-0">
+                of artisanal excellence and anatomical innovation.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <h2 class="section-title text-start mb-4">Our Craftsmanship</h2>
+          <p class="mb-4">
+            At RegalWalk, we believe that true luxury lies in the details.
+            Every pair of shoes is a testament to our dedication to quality,
+            blending traditional artisanal techniques with modern
+            technological advances.
+          </p>
+          <p class="mb-4">
+            From the selection of premium Italian leathers to the
+            implementation of our proprietary Cloud-Step technology, we ensure
+            that elegance never comes at the cost of comfort.
+          </p>
+          <div class="row g-4 mt-2">
+            <div class="col-6">
+              <h4 class="fw-bold mb-1" style="color: var(--primary-color)">
+                500k+
+              </h4>
+              <p class="text-muted small">
+                Steps supported daily around the globe.
+              </p>
+            </div>
+            <div class="col-6">
+              <h4 class="fw-bold mb-1" style="color: var(--primary-color)">
+                100%
+              </h4>
+              <p class="text-muted small">
+                Sustainably sourced premium materials.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white">
+    <div class="container py-5">
+      <div class="text-center mb-5">
+        <h6 class="text-accent fw-bold text-uppercase mb-2" style="color: var(--accent-color)">
+          Our Mission
+        </h6>
+        <h2 class="section-title">Walk with Purpose</h2>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-8 text-center px-lg-5">
+          <p class="lead mb-5">
+            "We don't just sell shoes. We provide the confidence to take the
+            next step, the comfort to go the distance, and the style to make
+            every moment memorable."
+          </p>
+          <img src="https://images.unsplash.com/photo-1449241713241-d30ef94df58c?w=1200&q=80"
+            class="img-fluid rounded-4 shadow-md mb-5" alt="Brand Vision" />
+          <p class="text-muted">
+            Our mission is to empower individuals through impeccable design
+            and unmatched quality. We are committed to ethical manufacturing
+            and environmental stewardship, ensuring that every RegalWalk step
+            leads toward a better tomorrow.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="mt-5 text-center text-lg-start">
+    <div class="footer-accent-bar"></div>
+    <div class="container py-5">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <h4 class="footer-title">RegalWalk</h4>
+          <p class=" small mb-4" style="max-width: 280px">
+            Premium footwear for those who walk with purpose. Quality
+            craftsmanship since 2010.
+          </p>
+          <div class="footer-social">
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="footer-title small text-uppercase">Collections</h6>
+          <ul class="navbar-nav">
+            <li><a href="shop.html" class="nav-link p-0">New Arrivals</a></li>
+            <li><a href="shop.html" class="nav-link p-0">Best Sellers</a></li>
+            <li><a href="shop.html" class="nav-link p-0">On Sale</a></li>
+            <li><a href="about.html" class="nav-link p-0">Our Story</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="footer-title small text-uppercase">Assistance</h6>
+          <ul class="navbar-nav">
+            <li>
+              <a href="contact.html" class="nav-link p-0">Contact Us</a>
+            </li>
+            <li><a href="#" class="nav-link p-0">Shipping</a></li>
+            <li><a href="#" class="nav-link p-0">Returns</a></li>
+            <li><a href="#" class="nav-link p-0">Size Guide</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="footer-title small text-uppercase">Newsletter</h6>
+          <p class=" small mb-4">
+            Join our community for exclusive early access.
+          </p>
+          <div class="input-group mb-4">
+            <input type="email" class="form-control newsletter-input" placeholder="Your email" />
+            <button class="btn btn-primary-custom newsletter-btn">
+              Join
+            </button>
+          </div>
+          <h6 class="footer-title small text-uppercase mt-3">We Accept</h6>
+          <div class="d-flex gap-3 align-items-center mt-2">
+
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png"
+              height="22" class="footer-payment-logo" alt="Mastercard" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/1200px-PayPal.svg.png"
+              height="20" class="footer-payment-logo" alt="PayPal" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom py-4 text-center">
+      <p class=" small mb-0">
+        &copy; <span id="year"></span> RegalWalk. All rights reserved. &nbsp;|&nbsp;
+        <a href="#" class="footer-legal-link">Privacy Policy</a> &nbsp;|&nbsp;
+        <a href="#" class="footer-legal-link">Terms of Service</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+
+</html>

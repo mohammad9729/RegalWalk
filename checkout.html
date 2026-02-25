@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout - RegalWalk</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- ===== NAVBAR (Standardized) ===== -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <img src="original-removebg-preview.png" alt="RegalWalk Logo" height="50px" />
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="shop.html">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">Our Story</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact Us</a>
+          </li>
+          <!-- Search Bar -->
+          <li class="nav-item ms-lg-4 me-lg-2">
+            <div class="search-wrapper">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" class="form-control search-input" placeholder="Search collection..." />
+            </div>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="nav-link position-relative" href="cart.html">
+              <i class="fas fa-shopping-bag fs-5"></i>
+              <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge">0</span>
+            </a>
+          </li>
+          <li class="nav-item ms-lg-3 login-btn-wrapper">
+            <button type="button" class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#loginModal">
+              Login
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <ul class="nav nav-pills" id="authTabs">
+            <li class="nav-item">
+              <button class="nav-link active fw-bold px-4" data-bs-toggle="tab" data-bs-target="#signInTab">
+                Sign In
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link fw-bold px-4" data-bs-toggle="tab" data-bs-target="#registerTab">
+                Register
+              </button>
+            </li>
+          </ul>
+          <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 pt-3">
+          <div class="tab-content">
+            <!-- Sign In -->
+            <div class="tab-pane fade show active" id="signInTab">
+              <p class="text-muted small mb-4">
+                Access your premium footwear collection.
+              </p>
+              <div id="loginError" class="alert alert-danger py-2 small auth-error d-none"></div>
+              <form id="loginForm">
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Email</label>
+                  <input type="email" id="loginEmail" class="form-control rounded-pill border-light bg-light"
+                    placeholder="hello@example.com" required />
+                </div>
+                <div class="mb-4">
+                  <label class="form-label small fw-bold">Password</label>
+                  <input type="password" id="loginPassword" class="form-control rounded-pill border-light bg-light"
+                    placeholder="••••••••" required />
+                </div>
+                <button type="submit" class="btn btn-primary-custom w-100">
+                  Continue
+                </button>
+              </form>
+            </div>
+            <!-- Register -->
+            <div class="tab-pane fade" id="registerTab">
+              <p class="text-muted small mb-4">
+                Create your RegalWalk account.
+              </p>
+              <div id="registerError" class="alert alert-danger py-2 small auth-error d-none"></div>
+              <form id="registerForm">
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Full Name</label>
+                  <input type="text" id="regName" class="form-control rounded-pill border-light bg-light"
+                    placeholder="Jane Doe" required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-bold">Email</label>
+                  <input type="email" id="regEmail" class="form-control rounded-pill border-light bg-light"
+                    placeholder="hello@example.com" required />
+                </div>
+                <div class="mb-4">
+                  <label class="form-label small fw-bold">Password</label>
+                  <input type="password" id="regPassword" class="form-control rounded-pill border-light bg-light"
+                    placeholder="••••••••" required />
+                </div>
+                <button type="submit" class="btn btn-primary-custom w-100">
+                  Create Account
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container my-5 pt-5">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 p-5">
+          <h4 class="fw-bold mb-4" style="color: var(--primary-color)">
+            Shipping Information
+          </h4>
+          <form id="checkout-form">
+            <div class="row g-4">
+              <div class="col-md-6 mb-3 text-start">
+                <label class="form-label small fw-bold">First Name</label>
+                <input type="text" class="form-control rounded-pill bg-light border-0 px-4 py-3" required />
+              </div>
+              <div class="col-md-6 mb-3 text-start">
+                <label class="form-label small fw-bold">Last Name</label>
+                <input type="text" class="form-control rounded-pill bg-light border-0 px-4 py-3" required />
+              </div>
+              <div class="col-12 mb-3 text-start">
+                <label class="form-label small fw-bold">Address</label>
+                <input type="text" class="form-control rounded-pill bg-light border-0 px-4 py-3"
+                  placeholder="Street Address" required />
+              </div>
+              <div class="col-md-6 mb-3 text-start">
+                <label class="form-label small fw-bold">City</label>
+                <input type="text" class="form-control rounded-pill bg-light border-0 px-4 py-3" required />
+              </div>
+              <div class="col-md-6 mb-3 text-start">
+                <label class="form-label small fw-bold">ZIP Code</label>
+                <input type="text" class="form-control rounded-pill bg-light border-0 px-4 py-3" required />
+              </div>
+            </div>
+
+            <h4 class="fw-bold mt-5 mb-4" style="color: var(--primary-color)">
+              Payment Method
+            </h4>
+            <div class="row g-4">
+              <div class="col-12 mb-3 text-start">
+                <label class="form-label small fw-bold">Card Number</label>
+                <input type="text" class="form-control rounded-pill bg-light border-0 px-4 py-3"
+                  placeholder="0000 0000 0000 0000" required />
+              </div>
+              <div class="col-md-6 mb-3 text-start">
+                <label class="form-label small fw-bold">Expiry Date</label>
+                <input type="text" class="form-control rounded-pill bg-light border-0 px-4 py-3" placeholder="MM/YY"
+                  required />
+              </div>
+              <div class="col-md-6 mb-3 text-start">
+                <label class="form-label small fw-bold">CVV</label>
+                <input type="text" class="form-control rounded-pill bg-light border-0 px-4 py-3" placeholder="123"
+                  required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary-custom btn-lg w-100 py-4 mt-5 shadow-lg fw-bold">
+              Complete Payment
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-lg rounded-4 p-4 sticky-top" style="top: 100px">
+          <h5 class="fw-bold mb-4" style="color: var(--primary-color)">
+            Your Order
+          </h5>
+          <div id="checkout-items" class="mb-4">
+            <!-- Dynamic Items -->
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted small">Subtotal</span>
+            <span id="subtotal" class="fw-bold small">$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted small">Shipping</span>
+            <span class="text-success fw-bold small">Calculated</span>
+          </div>
+          <hr class="opacity-10" />
+          <div class="d-flex justify-content-between mb-0">
+            <span class="h5 fw-bold mb-0">Total</span>
+            <span class="h5 fw-bold mb-0" id="total" style="color: var(--accent-color)">$0.00</span>
+          </div>
+          <p class="text-muted extra-small mt-3">
+            By clicking "Complete Payment", you agree to our Terms of Service.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="mt-5 text-center text-lg-start">
+    <div class="footer-accent-bar"></div>
+    <div class="container py-5">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <h4 class="footer-title">RegalWalk</h4>
+          <p class=" small mb-4" style="max-width: 280px">
+            Premium footwear for those who walk with purpose. Quality
+            craftsmanship since 2010.
+          </p>
+          <div class="footer-social">
+            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" title="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="footer-title small text-uppercase">Collections</h6>
+          <ul class="navbar-nav">
+            <li><a href="shop.html" class="nav-link p-0">New Arrivals</a></li>
+            <li><a href="shop.html" class="nav-link p-0">Best Sellers</a></li>
+            <li><a href="shop.html" class="nav-link p-0">On Sale</a></li>
+            <li><a href="about.html" class="nav-link p-0">Our Story</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="footer-title small text-uppercase">Assistance</h6>
+          <ul class="navbar-nav">
+            <li>
+              <a href="contact.html" class="nav-link p-0">Contact Us</a>
+            </li>
+            <li><a href="#" class="nav-link p-0">Shipping</a></li>
+            <li><a href="#" class="nav-link p-0">Returns</a></li>
+            <li><a href="#" class="nav-link p-0">Size Guide</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h6 class="footer-title small text-uppercase">Newsletter</h6>
+          <p class=" small mb-4">
+            Join our community for exclusive early access.
+          </p>
+          <div class="input-group mb-4">
+            <input type="email" class="form-control newsletter-input" placeholder="Your email" />
+            <button class="btn btn-primary-custom newsletter-btn">
+              Join
+            </button>
+          </div>
+          <h6 class="footer-title small text-uppercase mt-3">We Accept</h6>
+          <div class="d-flex gap-3 align-items-center mt-2">
+
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png"
+              height="22" class="footer-payment-logo" alt="Mastercard" />
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/PayPal.svg/1200px-PayPal.svg.png"
+              height="20" class="footer-payment-logo" alt="PayPal" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom py-4 text-center">
+      <p class=" small mb-0">
+        &copy; <span id="year"></span> RegalWalk. All rights reserved. &nbsp;|&nbsp;
+        <a href="#" class="footer-legal-link">Privacy Policy</a> &nbsp;|&nbsp;
+        <a href="#" class="footer-legal-link">Terms of Service</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    function renderSummary() {
+      const checkoutItems = document.getElementById("checkout-items");
+      const cart = window.CartSystem.getCart();
+      const total = window.CartSystem.getTotal();
+
+      if (cart.length === 0) {
+        window.location.href = "cart.html";
+        return;
+      }
+
+      let html = "";
+      cart.forEach((item) => {
+        html += `
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="d-flex align-items-center">
+                <div class="position-relative me-3">
+                  <img src="${item.image}" width="50" class="rounded">
+                  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-secondary small">${item.quantity}</span>
+                </div>
+                <div>
+                  <h6 class="mb-0 small fw-bold">${item.name}${item.size ? ` (Size: ${item.size})` : ''}</h6>
+                </div>
+              </div>
+              <span class="small">$${(item.price * item.quantity).toFixed(2)}</span>
+            </div>
+          `;
+      });
+      checkoutItems.innerHTML = html;
+      document.getElementById("subtotal").innerText = `$${total.toFixed(2)}`;
+      document.getElementById("total").innerText =
+        `$${(total * 1.08).toFixed(2)}`;
+    }
+
+    document
+      .getElementById("checkout-form")
+      .addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Save Order to History if logged in
+        const userStr = localStorage.getItem('rw_loggedIn');
+        if (userStr) {
+          const user = JSON.parse(userStr);
+          const cartItems = window.CartSystem.getCart();
+          const total = window.CartSystem.getTotal() * 1.08; // including tax
+          window.CartSystem.addOrder(user.email, cartItems, total);
+        }
+
+        alert("Order placed successfully! Your order will be delivered within 5 days. Thank you for choosing RegalWalk.");
+        window.CartSystem.clearCart();
+        window.location.href = "index.html";
+      });
+
+    document.addEventListener("DOMContentLoaded", renderSummary);
+  </script>
+</body>
+
+</html>
